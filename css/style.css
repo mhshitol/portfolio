@@ -252,8 +252,10 @@ a { color: var(--accent); text-decoration: none; }
 .footer p { font-size: 0.82rem; color: var(--text-dim); }
 
 /* ============ REVEAL ANIMATION ============ */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+/* Content is hidden only after script.js runs, so the page is never blank if it fails to load */
+.reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal-on .reveal { opacity: 0; transform: translateY(24px); }
+.reveal-on .reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 860px) {

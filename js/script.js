@@ -42,7 +42,14 @@ const observer = new IntersectionObserver(
   },
   { threshold: 0.12 }
 );
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+const revealEls = document.querySelectorAll('.reveal');
+revealEls.forEach((el) => {
+  // Anything already on screen stays visible; the rest fades in on scroll
+  const r = el.getBoundingClientRect();
+  if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('visible');
+  else observer.observe(el);
+});
+document.documentElement.classList.add('reveal-on');
 
 // ===== Nav: shadow on scroll =====
 const nav = document.getElementById('nav');
